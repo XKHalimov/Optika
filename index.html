@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Optik Kuchaytirgichlar</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      header {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      h1 {
+        color: #667eea;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        color: #666;
+        font-size: 1.1em;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .tab-btn {
+        padding: 12px 25px;
+        background: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: all 0.3s;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .tab-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .tab-btn.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .content-section {
+        display: none;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        animation: fadeIn 0.5s;
+      }
+
+      .content-section.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h2 {
+        color: #667eea;
+        margin-bottom: 20px;
+        font-size: 2em;
+      }
+
+      .amplifier-types {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .amplifier-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+      }
+
+      .amplifier-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .amplifier-card h3 {
+        color: #764ba2;
+        margin-bottom: 15px;
+      }
+
+      .calculator {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 12px;
+        margin-top: 20px;
+      }
+
+      .calc-input {
+        margin: 15px 0;
+      }
+
+      .calc-input label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #555;
+      }
+
+      .calc-input input,
+      .calc-input select {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 1em;
+        transition: border 0.3s;
+      }
+
+      .calc-input input:focus,
+      .calc-input select:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      .calc-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1.1em;
+        margin-top: 20px;
+        transition: all 0.3s;
+        width: 100%;
+      }
+
+      .calc-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .result {
+        background: #e8f5e9;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+        border-left: 4px solid #4caf50;
+      }
+
+      .result h3 {
+        color: #2e7d32;
+        margin-bottom: 10px;
+      }
+
+      .schema-diagram {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        margin-top: 20px;
+        text-align: center;
+        border: 2px dashed #667eea;
+      }
+
+      .diagram-box {
+        display: inline-block;
+        padding: 15px 25px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 8px;
+        margin: 10px;
+        font-weight: 600;
+      }
+
+      .arrow {
+        display: inline-block;
+        font-size: 2em;
+        color: #667eea;
+        margin: 0 10px;
+      }
+
+      ul {
+        margin-left: 20px;
+        margin-top: 10px;
+      }
+
+      li {
+        margin: 8px 0;
+        padding-left: 10px;
+      }
+
+      .info-box {
+        background: #fff3cd;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid #ffc107;
+        margin: 15px 0;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 1.8em;
+        }
+
+        .tabs {
+          flex-direction: column;
+        }
+
+        .tab-btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🔬 Optik Kuchaytirgichlar</h1>
+        <p class="subtitle">
+          Optik aloqa tizimlarida signal kuchini oshirish texnologiyasi
+        </p>
+      </header>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('nazariya')">
+          Nazariya
+        </button>
+        <button class="tab-btn" onclick="showTab('turlar')">Turlar</button>
+        <button class="tab-btn" onclick="showTab('hisoblash')">
+          Hisoblash
+        </button>
+        <button class="tab-btn" onclick="showTab('schema')">Sxema</button>
+        <button class="tab-btn" onclick="showTab('qollanish')">
+          Qo'llanish
+        </button>
+      </div>
+
+      <div id="nazariya" class="content-section active">
+        <h2>Optik Kuchaytirgichlar Nima?</h2>
+        <p style="font-size: 1.1em; margin-bottom: 20px">
+          Optik kuchaytirgich (Optical Amplifier) - bu optik tolada
+          tarqalayotgan yorug'lik signalini elektr signaliga o'tkazmasdan
+          to'g'ridan-to'g'ri kuchaytiruvchi qurilma. Bu qurilmalar uzoq masofali
+          optik aloqa tizimlarida juda muhim rol o'ynaydi.
+        </p>
+
+        <div class="info-box">
+          <strong>📌 Muhim:</strong> Optik kuchaytirgichlar signalni optik
+          shaklda saqlagan holda kuchaytiradi, bu esa elektro-optik
+          konvertatsiya zaruriyatini yo'qotadi.
+        </div>
+
+        <h3 style="margin-top: 30px; color: #764ba2">Asosiy Afzalliklari:</h3>
+        <ul style="font-size: 1.05em">
+          <li>Yuqori tezlikda signal uzatish</li>
+          <li>Bir necha to'lqin uzunliklarini bir vaqtda kuchaytirish (WDM)</li>
+          <li>Past shovqin darajasi</li>
+          <li>Katta o'tkazuvchanlik kengligi</li>
+          <li>Elektr-optik konvertatsiya zarur emas</li>
+        </ul>
+
+        <h3 style="margin-top: 30px; color: #764ba2">Ishlash Printsipi:</h3>
+        <p style="margin-top: 15px; font-size: 1.05em">
+          Optik kuchaytirgichlar asosan nasos yorug'ligi (pump light) yordamida
+          ishlaydi. Nasos energiyasi kuchaytirgich muhitidagi atomlarni
+          qo'zg'atadi va ular signal to'lqinini kuchaytirish uchun o'z
+          energiyasini beradi. Bu jarayon stimulyatsiyalangan emissiya deb
+          ataladi.
+        </p>
+      </div>
+
+      <div id="turlar" class="content-section">
+        <h2>Optik Kuchaytirgichlar Turlari</h2>
+
+        <div class="amplifier-types">
+          <div class="amplifier-card">
+            <h3>1. EDFA (Erbium-Doped Fiber Amplifier)</h3>
+            <p><strong>To'lqin uzunligi:</strong> 1530-1565 nm (C-band)</p>
+            <p><strong>Kuchaytirish:</strong> 20-40 dB</p>
+            <p><strong>Afzalliklari:</strong></p>
+            <ul>
+              <li>Yuqori kuchaytirish koeffitsienti</li>
+              <li>Past shovqin</li>
+              <li>Eng mashhur tur</li>
+            </ul>
+          </div>
+
+          <div class="amplifier-card">
+            <h3>2. SOA (Semiconductor Optical Amplifier)</h3>
+            <p><strong>To'lqin uzunligi:</strong> 1280-1650 nm</p>
+            <p><strong>Kuchaytirish:</strong> 10-30 dB</p>
+            <p><strong>Afzalliklari:</strong></p>
+            <ul>
+              <li>Kichik o'lcham</li>
+              <li>Kam quvvat talab qiladi</li>
+              <li>Arzon narx</li>
+            </ul>
+          </div>
+
+          <div class="amplifier-card">
+            <h3>3. Raman Amplifier</h3>
+            <p><strong>To'lqin uzunligi:</strong> Keng spektr</p>
+            <p><strong>Kuchaytirish:</strong> 5-20 dB</p>
+            <p><strong>Afzalliklari:</strong></p>
+            <ul>
+              <li>Keng spektr kengligi</li>
+              <li>Har qanday tolada ishlaydi</li>
+              <li>Moslashuvchan</li>
+            </ul>
+          </div>
+
+          <div class="amplifier-card">
+            <h3>4. PDFA (Praseodymium-Doped Fiber Amplifier)</h3>
+            <p><strong>To'lqin uzunligi:</strong> 1280-1330 nm (O-band)</p>
+            <p><strong>Kuchaytirish:</strong> 15-25 dB</p>
+            <p><strong>Afzalliklari:</strong></p>
+            <ul>
+              <li>O-band uchun ideal</li>
+              <li>Yaxshi signal sifati</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="hisoblash" class="content-section">
+        <h2>Optik Kuchaytirish Kalkulyatori</h2>
+
+        <div class="calculator">
+          <div class="calc-input">
+            <label>Kirish quvvati (Pin) dBm:</label>
+            <input type="number" id="inputPower" value="-20" step="0.1" />
+          </div>
+
+          <div class="calc-input">
+            <label>Kuchaytirish koeffitsienti (G) dB:</label>
+            <input type="number" id="gain" value="25" step="0.1" />
+          </div>
+
+          <div class="calc-input">
+            <label>Shovqin koeffitsienti (NF) dB:</label>
+            <input type="number" id="noiseFigure" value="5" step="0.1" />
+          </div>
+
+          <div class="calc-input">
+            <label>Kuchaytirgich turi:</label>
+            <select id="ampType">
+              <option value="edfa">EDFA</option>
+              <option value="soa">SOA</option>
+              <option value="raman">Raman</option>
+              <option value="pdfa">PDFA</option>
+            </select>
+          </div>
+
+          <button class="calc-btn" onclick="calculate()">Hisoblash</button>
+
+          <div id="result" style="display: none"></div>
+        </div>
+      </div>
+
+      <div id="schema" class="content-section">
+        <h2>Optik Kuchaytirgich Sxemasi</h2>
+
+        <div class="schema-diagram">
+          <h3 style="margin-bottom: 30px; color: #764ba2">
+            EDFA Ishlash Sxemasi
+          </h3>
+
+          <!-- SVG Diagram -->
+          <svg
+            width="100%"
+            height="400"
+            viewBox="0 0 1000 400"
+            style="background: white; border-radius: 10px; margin-bottom: 20px"
+          >
+            <!-- Kirish signali -->
+            <rect
+              x="20"
+              y="160"
+              width="100"
+              height="80"
+              fill="#667eea"
+              rx="10"
+            />
+            <text
+              x="70"
+              y="195"
+              text-anchor="middle"
+              fill="white"
+              font-size="14"
+              font-weight="bold"
+            >
+              Kirish
+            </text>
+            <text
+              x="70"
+              y="215"
+              text-anchor="middle"
+              fill="white"
+              font-size="12"
+            >
+              signali
+            </text>
+            <text
+              x="70"
+              y="230"
+              text-anchor="middle"
+              fill="white"
+              font-size="10"
+            >
+              (1550nm)
+            </text>
+
+            <!-- Arrow 1 -->
+            <line
+              x1="120"
+              y1="200"
+              x2="160"
+              y2="200"
+              stroke="#333"
+              stroke-width="3"
+            />
+            <polygon points="160,200 150,195 150,205" fill="#333" />
+
+            <!-- WDM -->
+            <polygon
+              points="180,120 240,160 240,240 180,280"
+              fill="#4caf50"
+              opacity="0.9"
+            />
+            <text
+              x="210"
+              y="195"
+              text-anchor="middle"
+              fill="white"
+              font-size="14"
+              font-weight="bold"
+            >
+              WDM
+            </text>
+            <text
+              x="210"
+              y="215"
+              text-anchor="middle"
+              fill="white"
+              font-size="10"
+            >
+              Birlashtiruvchi
+            </text>
+
+            <!-- Nasos lazeri -->
+            <rect
+              x="160"
+              y="20"
+              width="100"
+              height="70"
+              fill="#f44336"
+              rx="10"
+            />
+            <text
+              x="210"
+              y="45"
+              text-anchor="middle"
+              fill="white"
+              font-size="13"
+              font-weight="bold"
+            >
+              Nasos
+            </text>
+            <text
+              x="210"
+              y="62"
+              text-anchor="middle"
+              fill="white"
+              font-size="12"
+            >
+              lazeri
+            </text>
+            <text
+              x="210"
+              y="78"
+              text-anchor="middle"
+              fill="white"
+              font-size="10"
+            >
+              (980/1480nm)
+            </text>
+
+            <!-- Arrow from pump to WDM -->
+            <line
+              x1="210"
+              y1="90"
+              x2="210"
+              y2="140"
+              stroke="#f44336"
+              stroke-width="3"
+              stroke-dasharray="5,5"
+            />
+            <polygon points="210,140 205,130 215,130" fill="#f44336" />
+
+            <!-- Arrow 2 -->
+            <line
+              x1="240"
+              y1="200"
+              x2="280"
+              y2="200"
+              stroke="#333"
+              stroke-width="3"
+            />
+            <polygon points="280,200 270,195 270,205" fill="#333" />
+
+            <!-- Erbium tola -->
+            <rect
+              x="300"
+              y="160"
+              width="160"
+              height="80"
+              fill="#ff9800"
+              rx="10"
+            />
+            <text
+              x="380"
+              y="190"
+              text-anchor="middle"
+              fill="white"
+              font-size="14"
+              font-weight="bold"
+            >
+              Erbium tola
+            </text>
+            <text
+              x="380"
+              y="210"
+              text-anchor="middle"
+              fill="white"
+              font-size="11"
+            >
+              (Er³⁺ qoplangan)
+            </text>
+            <text
+              x="380"
+              y="228"
+              text-anchor="middle"
+              fill="white"
+              font-size="10"
+            >
+              10-50 metr
+            </text>
+
+            <!-- Energy waves in fiber -->
+            <path
+              d="M 310 200 Q 330 185, 350 200 T 390 200 T 430 200 T 450 200"
+              stroke="#ffeb3b"
+              stroke-width="2"
+              fill="none"
+              opacity="0.7"
+            />
+
+            <!-- Arrow 3 -->
+            <line
+              x1="460"
+              y1="200"
+              x2="500"
+              y2="200"
+              stroke="#333"
+              stroke-width="3"
+            />
+            <polygon points="500,200 490,195 490,205" fill="#333" />
+
+            <!-- Izolyator -->
+            <circle cx="540" cy="200" r="40" fill="#9c27b0" />
+            <text
+              x="540"
+              y="195"
+              text-anchor="middle"
+              fill="white"
+              font-size="13"
+              font-weight="bold"
+            >
+              Izolyator
+            </text>
+            <text
+              x="540"
+              y="212"
+              text-anchor="middle"
+              fill="white"
+              font-size="9"
+            >
+              (←X)
+            </text>
+
+            <!-- Arrow 4 -->
+            <line
+              x1="580"
+              y1="200"
+              x2="620"
+              y2="200"
+              stroke="#333"
+              stroke-width="3"
+            />
+            <polygon points="620,200 610,195 610,205" fill="#333" />
+
+            <!-- Filter (optional) -->
+            <rect
+              x="640"
+              y="160"
+              width="100"
+              height="80"
+              fill="#00bcd4"
+              rx="10"
+            />
+            <text
+              x="690"
+              y="195"
+              text-anchor="middle"
+              fill="white"
+              font-size="13"
+              font-weight="bold"
+            >
+              Filtr
+            </text>
+            <text
+              x="690"
+              y="212"
+              text-anchor="middle"
+              fill="white"
+              font-size="10"
+            >
+              (ixtiyoriy)
+            </text>
+
+            <!-- Arrow 5 -->
+            <line
+              x1="740"
+              y1="200"
+              x2="780"
+              y2="200"
+              stroke="#333"
+              stroke-width="3"
+            />
+            <polygon points="780,200 770,195 770,205" fill="#333" />
+
+            <!-- Chiqish signali -->
+            <rect
+              x="800"
+              y="160"
+              width="120"
+              height="80"
+              fill="#667eea"
+              rx="10"
+            />
+            <text
+              x="860"
+              y="190"
+              text-anchor="middle"
+              fill="white"
+              font-size="14"
+              font-weight="bold"
+            >
+              Kuchaytirilgan
+            </text>
+            <text
+              x="860"
+              y="208"
+              text-anchor="middle"
+              fill="white"
+              font-size="14"
+              font-weight="bold"
+            >
+              chiqish signali
+            </text>
+            <text
+              x="860"
+              y="228"
+              text-anchor="middle"
+              fill="white"
+              font-size="10"
+            >
+              (1550nm, yuqori quvvat)
+            </text>
+
+            <!-- Power indicators -->
+            <text
+              x="70"
+              y="260"
+              text-anchor="middle"
+              fill="#666"
+              font-size="11"
+            >
+              P = -20 dBm
+            </text>
+            <text
+              x="860"
+              y="260"
+              text-anchor="middle"
+              fill="#666"
+              font-size="11"
+            >
+              P = +5 dBm
+            </text>
+
+            <!-- Title annotations -->
+            <text
+              x="500"
+              y="360"
+              text-anchor="middle"
+              fill="#764ba2"
+              font-size="16"
+              font-weight="bold"
+            >
+              Signal yo'li va kuchaytirish jarayoni
+            </text>
+          </svg>
+
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-wrap: wrap;
+              margin-top: 20px;
+            "
+          >
+            <div class="diagram-box">Kirish signali</div>
+            <span class="arrow">→</span>
+            <div class="diagram-box">WDM Birlashtiruvchi</div>
+            <span class="arrow">→</span>
+            <div class="diagram-box">Erbium tola</div>
+            <span class="arrow">→</span>
+            <div class="diagram-box">Izolyator</div>
+            <span class="arrow">→</span>
+            <div class="diagram-box">Chiqish signali</div>
+          </div>
+
+          <div style="margin-top: 30px">
+            <div class="diagram-box" style="background: #f44336">
+              Nasos lazeri (980/1480 nm)
+            </div>
+            <div style="margin-top: 10px; font-size: 2em; color: #f44336">
+              ↓
+            </div>
+            <div style="font-size: 0.9em; color: #666; margin-top: 10px">
+              Nasos energiyasi WDM orqali asosiy signalga qo'shiladi
+            </div>
+          </div>
+        </div>
+
+        <!-- Komponentlar tavsifi -->
+        <div
+          style="
+            margin-top: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+          "
+        >
+          <h3 style="color: #764ba2; margin-bottom: 15px">
+            🔧 Komponentlar Tavsifi:
+          </h3>
+          <ul style="font-size: 1.05em">
+            <li>
+              <strong>Kirish signali:</strong> Zaif optik signal (masalan, -20
+              dBm, 1550 nm)
+            </li>
+            <li>
+              <strong>WDM (Wavelength Division Multiplexer):</strong> Signal
+              (1550nm) va nasos (980/1480nm) to'lqinlarini birlashtirishni
+              ta'minlaydi
+            </li>
+            <li>
+              <strong>Nasos lazeri:</strong> 980 nm yoki 1480 nm to'lqin
+              uzunligida energiya beradi (100-300 mW)
+            </li>
+            <li>
+              <strong>Erbium tola:</strong> 1-50 metr uzunlikdagi erbiy (Er³⁺)
+              bilan qoplangan optik tola. Bu yerda signal kuchayadi
+            </li>
+            <li>
+              <strong>Izolyator:</strong> Orqaga qaytgan signallarni bloklaydi,
+              tizim barqarorligini ta'minlaydi
+            </li>
+            <li>
+              <strong>Filtr:</strong> Keraksiz to'lqin uzunliklarini tozalaydi
+              (ixtiyoriy)
+            </li>
+            <li>
+              <strong>Chiqish signali:</strong> Kuchaytirilgan signal (masalan,
+              +5 dBm) - 25 dB kuchaytirish
+            </li>
+          </ul>
+        </div>
+
+        <!-- Ishlash printsipi -->
+        <div
+          style="
+            margin-top: 20px;
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #2196f3;
+          "
+        >
+          <h3 style="color: #1976d2; margin-bottom: 15px">
+            ⚡ Ishlash Printsipi:
+          </h3>
+          <ol style="font-size: 1.05em; line-height: 1.8">
+            <li>Zaif kirish signali (1550 nm) WDM ga kiradi</li>
+            <li>
+              Nasos lazeri (980/1480 nm) yuqori energiyali fotonlarni yuboradi
+            </li>
+            <li>
+              WDM ikkala to'lqinni birlashtiradi va Erbium tolaga yuboradi
+            </li>
+            <li>
+              Nasos energiyasi Er³⁺ ionlarini qo'zg'atadi (asosiy holatdan
+              yuqori energetik holatga)
+            </li>
+            <li>
+              Kirish signali fotoni Er³⁺ ioniga tegsa, stimulyatsiyalangan
+              emissiya sodir bo'ladi
+            </li>
+            <li>
+              Har bir foton ikkita bir xil fotonga aylanadi (signal ikki barobar
+              kuchayadi)
+            </li>
+            <li>
+              Bu jarayon tola bo'ylab takrorlanib, signal 20-40 dB kuchayadi
+            </li>
+            <li>Izolyator orqaga qaytishni oldini oladi</li>
+            <li>Kuchaytirilgan signal chiqishga uzatiladi</li>
+          </ol>
+        </div>
+
+        <!-- Additional diagrams -->
+        <div style="margin-top: 30px">
+          <h3 style="color: #764ba2; margin-bottom: 20px">
+            📊 Qo'shimcha Sxemalar:
+          </h3>
+
+          <!-- Energy level diagram -->
+          <div
+            style="
+              background: white;
+              padding: 20px;
+              border-radius: 10px;
+              margin-bottom: 20px;
+            "
+          >
+            <h4 style="color: #764ba2; margin-bottom: 15px">
+              Energiya Darajalari (Er³⁺ ioni)
+            </h4>
+            <svg width="100%" height="300" viewBox="0 0 600 300">
+              <!-- Energy levels -->
+              <line
+                x1="100"
+                y1="250"
+                x2="250"
+                y2="250"
+                stroke="#333"
+                stroke-width="3"
+              />
+              <text x="270" y="255" fill="#333" font-size="14">
+                E₀ (asosiy holat)
+              </text>
+
+              <line
+                x1="100"
+                y1="150"
+                x2="250"
+                y2="150"
+                stroke="#f44336"
+                stroke-width="3"
+              />
+              <text x="270" y="155" fill="#f44336" font-size="14">
+                E₂ (qo'zg'atilgan holat)
+              </text>
+
+              <line
+                x1="100"
+                y1="200"
+                x2="250"
+                y2="200"
+                stroke="#ff9800"
+                stroke-width="3"
+              />
+              <text x="270" y="205" fill="#ff9800" font-size="14">
+                E₁ (metastabil holat)
+              </text>
+
+              <!-- Pump absorption -->
+              <line
+                x1="130"
+                y1="250"
+                x2="130"
+                y2="150"
+                stroke="#f44336"
+                stroke-width="2"
+                marker-end="url(#arrowred)"
+              />
+              <text x="135" y="200" fill="#f44336" font-size="12">
+                980nm yutilish
+              </text>
+
+              <!-- Non-radiative decay -->
+              <path
+                d="M 170 150 Q 180 175 170 200"
+                stroke="#666"
+                stroke-width="2"
+                stroke-dasharray="3,3"
+                fill="none"
+              />
+              <text x="185" y="175" fill="#666" font-size="11">tez o'tish</text>
+
+              <!-- Signal amplification -->
+              <line
+                x1="210"
+                y1="200"
+                x2="210"
+                y2="250"
+                stroke="#4caf50"
+                stroke-width="3"
+                marker-end="url(#arrowgreen)"
+              />
+              <text
+                x="215"
+                y="225"
+                fill="#4caf50"
+                font-size="12"
+                font-weight="bold"
+              >
+                1550nm emissiya
+              </text>
+
+              <!-- Arrows definition -->
+              <defs>
+                <marker
+                  id="arrowred"
+                  markerWidth="10"
+                  markerHeight="10"
+                  refX="5"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0, 10 3, 0 6" fill="#f44336" />
+                </marker>
+                <marker
+                  id="arrowgreen"
+                  markerWidth="10"
+                  markerHeight="10"
+                  refX="5"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0, 10 3, 0 6" fill="#4caf50" />
+                </marker>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="qollanish" class="content-section">
+        <h2>Qo'llanish Sohalari</h2>
+
+        <div class="amplifier-types">
+          <div class="amplifier-card">
+            <h3>🌐 Telekommunikatsiya</h3>
+            <p>
+              Uzoq masofali optik aloqa liniyalarida signalni kuchaytirish. 100+
+              km masofalar uchun har 80-100 km da kuchaytirgich o'rnatiladi.
+            </p>
+          </div>
+
+          <div class="amplifier-card">
+            <h3>🌊 Dengiz osti kabellari</h3>
+            <p>
+              Qit'alararo optik kabellar tizimida signalni uzoq masofaga
+              uzatish. Bir kabelda 100+ kuchaytirgich bo'lishi mumkin.
+            </p>
+          </div>
+
+          <div class="amplifier-card">
+            <h3>📡 CATV tizimlari</h3>
+            <p>
+              Kabel televideniye tarmoqlarida signal taqsimoti va kuchaytirishda
+              qo'llaniladi.
+            </p>
+          </div>
+
+          <div class="amplifier-card">
+            <h3>🔬 Ilmiy tadqiqotlar</h3>
+            <p>
+              Lazer spektroskopiyasi, optik sensorlar va boshqa ilmiy
+              tajribalarda ishlatiladi.
+            </p>
+          </div>
+
+          <div class="amplifier-card">
+            <h3>🏥 Tibbiyot</h3>
+            <p>
+              Lazer jarrohlik va optik diagnostika asboblarida qo'llaniladi.
+            </p>
+          </div>
+
+          <div class="amplifier-card">
+            <h3>🏭 Sanoat</h3>
+            <p>
+              Lazer kesish, payvandlash va boshqa sanoat jarayonlarida yuqori
+              quvvatli lazerlar uchun.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-box" style="margin-top: 30px">
+          <h3 style="color: #856404; margin-bottom: 10px">📊 Statistika:</h3>
+          <ul>
+            <li>
+              Dunyo bo'ylab 1 milliondan ortiq optik kuchaytirgich ishlatiladi
+            </li>
+            <li>
+              Dengiz osti kabellarining 95% i EDFA texnologiyasidan foydalanadi
+            </li>
+            <li>
+              Kuchaytirgichlar tufayli 10,000+ km masofaga signal uzatish mumkin
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showTab(tabName) {
+        const sections = document.querySelectorAll(".content-section");
+        const buttons = document.querySelectorAll(".tab-btn");
+
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        buttons.forEach((button) => {
+          button.classList.remove("active");
+        });
+
+        document.getElementById(tabName).classList.add("active");
+        event.target.classList.add("active");
+      }
+
+      function calculate() {
+        const pin = parseFloat(document.getElementById("inputPower").value);
+        const gain = parseFloat(document.getElementById("gain").value);
+        const nf = parseFloat(document.getElementById("noiseFigure").value);
+        const ampType = document.getElementById("ampType").value;
+
+        const pout = pin + gain;
+
+        const pinWatt = Math.pow(10, pin / 10) / 1000;
+        const poutWatt = Math.pow(10, pout / 10) / 1000;
+
+        const bandwidth = 12.5e9;
+        const h = 6.626e-34;
+        const v = 3e8 / 1550e-9;
+        const nfLinear = Math.pow(10, nf / 10);
+
+        const osnr =
+          pout -
+          10 *
+            Math.log10(
+              2 * h * v * bandwidth * nfLinear * (Math.pow(10, gain / 10) - 1)
+            ) +
+          30;
+
+        let ampInfo = "";
+        switch (ampType) {
+          case "edfa":
+            ampInfo = "EDFA - Eng mashhur va yuqori samarali kuchaytirgich";
+            break;
+          case "soa":
+            ampInfo = "SOA - Kompakt va energiya tejamkor";
+            break;
+          case "raman":
+            ampInfo = "Raman - Keng spektrli va moslashuvchan";
+            break;
+          case "pdfa":
+            ampInfo = "PDFA - O-band uchun maxsus";
+            break;
+        }
+
+        const resultDiv = document.getElementById("result");
+        resultDiv.className = "result";
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = `
+                <h3>📊 Hisoblash Natijalari</h3>
+                <p><strong>Chiqish quvvati (Pout):</strong> ${pout.toFixed(
+                  2
+                )} dBm (${(poutWatt * 1000).toFixed(4)} mW)</p>
+                <p><strong>Signal kuchayishi:</strong> ${gain.toFixed(
+                  2
+                )} dB (${Math.pow(10, gain / 10).toFixed(2)} marta)</p>
+                <p><strong>OSNR (Optical Signal-to-Noise Ratio):</strong> ${osnr.toFixed(
+                  2
+                )} dB</p>
+                <p><strong>Tanlangan kuchaytirgich:</strong> ${ampInfo}</p>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #e3f2fd; border-radius: 8px; border-left: 4px solid #2196f3;">
+                    <h4 style="color: #1976d2; margin-bottom: 15px;">📐 Foydalanilgan Formulalar:</h4>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <strong>1. Chiqish quvvati (dBm):</strong><br>
+                        <code style="background: white; padding: 5px 10px; border-radius: 4px; display: inline-block; margin-top: 5px;">
+                            P<sub>out</sub> = P<sub>in</sub> + G
+                        </code><br>
+                        <span style="font-size: 0.9em; color: #555;">
+                            ${pout.toFixed(2)} = ${pin.toFixed(
+          2
+        )} + ${gain.toFixed(2)} dBm
+                        </span>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <strong>2. dBm dan Wattga o'tkazish:</strong><br>
+                        <code style="background: white; padding: 5px 10px; border-radius: 4px; display: inline-block; margin-top: 5px;">
+                            P(W) = 10<sup>(P(dBm)/10)</sup> / 1000
+                        </code><br>
+                        <span style="font-size: 0.9em; color: #555;">
+                            P<sub>out</sub> = 10<sup>(${pout.toFixed(
+                              2
+                            )}/10)</sup> / 1000 = ${(poutWatt * 1000).toFixed(
+          4
+        )} mW
+                        </span>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <strong>3. Chiziqli kuchaytirish:</strong><br>
+                        <code style="background: white; padding: 5px 10px; border-radius: 4px; display: inline-block; margin-top: 5px;">
+                            G<sub>linear</sub> = 10<sup>(G(dB)/10)</sup>
+                        </code><br>
+                        <span style="font-size: 0.9em; color: #555;">
+                            G<sub>linear</sub> = 10<sup>(${gain.toFixed(
+                              2
+                            )}/10)</sup> = ${Math.pow(10, gain / 10).toFixed(
+          2
+        )} marta
+                        </span>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <strong>4. Shovqin quvvati:</strong><br>
+                        <code style="background: white; padding: 5px 10px; border-radius: 4px; display: inline-block; margin-top: 5px;">
+                            P<sub>noise</sub> = 2 × h × ν × B × NF × (G - 1)
+                        </code><br>
+                        <span style="font-size: 0.9em; color: #555;">
+                            h = 6.626×10<sup>-34</sup> J·s (Plank doimiysi)<br>
+                            ν = 1.935×10<sup>14</sup> Hz (chastota, λ=1550nm)<br>
+                            B = 12.5 GHz (tarmoqli kengligi)<br>
+                            NF = ${nfLinear.toFixed(
+                              2
+                            )} (chiziqli shovqin koeffitsienti)
+                        </span>
+                    </div>
+                    
+                    <div>
+                        <strong>5. OSNR (Optical Signal-to-Noise Ratio):</strong><br>
+                        <code style="background: white; padding: 5px 10px; border-radius: 4px; display: inline-block; margin-top: 5px;">
+                            OSNR = P<sub>out</sub> - 10×log<sub>10</sub>(P<sub>noise</sub>)
+                        </code><br>
+                        <span style="font-size: 0.9em; color: #555;">
+                            OSNR = ${osnr.toFixed(2)} dB
+                        </span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px; padding: 10px; background: white; border-radius: 5px;">
+                    <strong>📌 Tahlil:</strong><br>
+                    ${
+                      osnr > 15
+                        ? "✅ Signal sifati a'lo. OSNR > 15 dB."
+                        : "⚠️ Signal sifati past. OSNR ni oshirish kerak."
+                    }
+                    <br>
+                    ${
+                      pout > -10
+                        ? "✅ Chiqish quvvati yetarli."
+                        : "⚠️ Chiqish quvvati past."
+                    }
+                </div>
+            `;
+      }
+
+      calculate();
+    </script>
+  </body>
+</html>
